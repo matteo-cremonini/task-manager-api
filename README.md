@@ -1,7 +1,7 @@
 # task-manager-api
 
 > 📌 **Portfolio project** — built as a demonstration for recruiters and technical reviewers.
-> Live demo available, see [Live Demo](#live-demo) below.
+> The hosted demo is currently paused — the project runs locally in a few minutes, see [Demo](#demo) below.
 
 REST API for personal task management built with Django REST Framework.
 Users can organize work into Projects and Tasks with status tracking,
@@ -9,22 +9,17 @@ completion percentages and ownership-based access control.
 
 ---
 
-## Live Demo
+## Demo
 
-**Base URL:** `https://web-production-dda72.up.railway.app`
-
-> ⚠️ The demo database may be reset periodically.
+> ⏸️ The hosted demo on Railway is currently paused (hosting turned off).
+> Run the project locally (see [Local Setup](#local-setup)) — with Docker the API is at
+> `http://localhost`, with `runserver` at `http://127.0.0.1:8000`.
 
 ### Try it in the browser — Browsable API
 
-1. Open [/api-auth/login/](https://web-production-dda72.up.railway.app/api-auth/login/)
-2. Log in with the demo credentials below
+1. Create a user — `POST /api/auth/register/`, or `python manage.py createsuperuser`
+2. Open `/api-auth/login/` on your local server and log in
 3. Navigate to any endpoint and interact directly from the browser
-
-| Field | Value |
-|-------|-------|
-| Username | `test` |
-| Password | `password123` |
 
 ### Try it with Postman
 
@@ -32,13 +27,13 @@ completion percentages and ownership-based access control.
 
 | Variable | Value |
 |----------|-------|
-| `base_url` | `https://web-production-dda72.up.railway.app` |
+| `base_url` | `http://localhost` *(Docker)* or `http://127.0.0.1:8000` *(runserver)* |
 | `access_token` | *(fill after login)* |
 | `refresh_token` | *(fill after login)* |
 
 **Authentication**
 
-Set `base_url`, then send `POST /api/auth/login/` with the demo credentials.
+Set `base_url`, then send `POST /api/auth/login/` with your user's credentials.
 Copy the tokens from the response into `access_token` and `refresh_token`.
 All requests use `Bearer {{access_token}}` via the collection Authorization tab.
 
@@ -53,7 +48,7 @@ All requests use `Bearer {{access_token}}` via the collection Authorization tab.
 - JWT Authentication (djangorestframework-simplejwt)
 - PostgreSQL (production) / SQLite (development)
 - Docker + Nginx (local development)
-- Deployed on Railway
+- Deployed on Railway (hosted demo currently paused)
 
 ---
 
